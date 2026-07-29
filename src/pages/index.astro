@@ -1,0 +1,409 @@
+---
+import data from '../data/contributions.json';
+
+const { totals, items, repos, user, generatedAt } = data;
+
+const fmtDate = (iso) =>
+  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(
+    new Date(iso),
+  );
+
+const num = (n) => Number(n ?? 0).toLocaleString('en-GB');
+
+// Group by month so the ledger reads as a history rather than a flat list.
+const groups = [];
+for (const item of items) {
+  const key = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric' }).format(
+    new Date(item.createdAt),
+  );
+  const last = groups.at(-1);
+  if (last?.key === key) last.items.push(item);
+  else groups.push({ key, items: [item] });
+}
+
+const topRepos = Object.entries(repos)
+  .sort((a, b) => (b[1].stars ?? 0) - (a[1].stars ?? 0))
+  .slice(0, 6);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open source contributions — {user}</title>
+    <meta
+      name="description"
+      content={`Upstream open-source contributions by ${user}: pull requests and issue investigations across ${totals.repos} repositories.`}
+    />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}/favicon.svg`} />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="mast">
+        <h1>Open source contributions</h1>
+        <p class="lede">
+          Upstream pull requests and issue investigations by
+          <a href={`https://github.com/${user}`} rel="me">@{user}</a>. Rebuilt from the GitHub API
+          on each deploy, so states here reflect the last build rather than a hand-edited list.
+        </p>
+      </header>
+
+      <section class="totals" aria-label="Summary">
+        <div class="stat">
+          <span class="stat-n">{totals.prs}</span>
+          <span class="stat-l">pull requests</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">{totals.merged}</span>
+          <span class="stat-l">merged</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">{totals.issues}</span>
+          <span class="stat-l">issues investigated</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">{totals.repos}</span>
+          <span class="stat-l">projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat-n">{num(totals.stars)}</span>
+          <span class="stat-l">combined stars</span>
+        </div>
+      </section>
+
+      <section aria-label="Projects">
+        <h2 class="sec">Projects</h2>
+        <ul class="repos">
+          {
+            topRepos.map(([name, meta]) => (
+              <li>
+                <a class="repo-name" href={`https://github.com/${name}`}>
+                  {name}
+                </a>
+                <span class="repo-meta">
+                  {num(meta.stars)}★{meta.language ? ` · ${meta.language}` : ''}
+                </span>
+                {meta.description && <p class="repo-desc">{meta.description}</p>}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-label="Timeline">
+        <h2 class="sec">Timeline</h2>
+        {
+          groups.map((group) => (
+            <div class="group">
+              <h3 class="month">{group.key}</h3>
+              <ol class="items">
+                {group.items.map((item) => (
+                  <li class="item">
+                    <div class="item-head">
+                      <span class={`kind kind-${item.type}`}>
+                        {item.type === 'pr' ? 'PR' : 'issue'}
+                      </span>
+                      <a class="ident" href={item.url}>
+                        {item.repo}
+                        <span class="hash">#{item.number}</span>
+                      </a>
+                      <span class={`state state-${item.state}`}>{item.state}</span>
+                      <time class="when" datetime={item.createdAt}>
+                        {fmtDate(item.createdAt)}
+                      </time>
+                    </div>
+                    <a class="title" href={item.url}>
+                      {item.title}
+                    </a>
+                    {item.type === 'pr' && item.changedFiles !== null && (
+                      <p class="diff">
+                        <span class="add">+{item.additions}</span>
+                        <span class="del">−{item.deletions}</span>
+                        <span class="files">
+                          {item.changedFiles} file{item.changedFiles === 1 ? '' : 's'}
+                        </span>
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </section>
+
+      <footer class="foot">
+        <p>
+          Built {fmtDate(generatedAt)} from public GitHub data. Source on
+          <a href={`https://github.com/${user}/oss-contributions`}>GitHub</a>.
+        </p>
+      </footer>
+    </main>
+
+    <style is:global>
+      /* Tokens only. Components never reference a colour inside a media query,
+         so an explicit theme preference can override in both directions. */
+      :root {
+        --paper: #fcfbf8;
+        --surface: #ffffff;
+        --ink: #17191c;
+        --muted: #5c6167;
+        --faint: #8b9096;
+        --line: #e5e3dd;
+        --link: #0a4fa8;
+        --merged: #8250df;
+        --open: #1a7f37;
+        --closed: #6e7781;
+        --add: #1a7f37;
+        --del: #cf222e;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0e1012;
+          --surface: #15181b;
+          --ink: #e9e7e2;
+          --muted: #9aa0a6;
+          --faint: #6d747b;
+          --line: #23272b;
+          --link: #6aa9f0;
+          --merged: #a371f7;
+          --open: #3fb950;
+          --closed: #8b949e;
+          --add: #3fb950;
+          --del: #f85149;
+          color-scheme: dark;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: clamp(2.5rem, 7vw, 5rem) clamp(1.1rem, 5vw, 2rem) 4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      /* masthead */
+      .mast h1 {
+        font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+        font-weight: 640;
+        letter-spacing: -0.032em;
+        margin: 0 0 0.7rem;
+        text-wrap: balance;
+      }
+      .lede {
+        margin: 0;
+        color: var(--muted);
+        max-width: 40rem;
+        font-size: 0.97rem;
+      }
+      a {
+        color: var(--link);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 2px;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      /* totals */
+      .totals {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6rem 2.4rem;
+        padding: 1.3rem 0;
+        border-block: 1px solid var(--line);
+      }
+      .stat {
+        display: flex;
+        flex-direction: column;
+      }
+      .stat-n {
+        font-size: 1.7rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+      .stat-l {
+        font-size: 0.76rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .sec {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--faint);
+        font-weight: 600;
+        margin: 0 0 1.1rem;
+      }
+
+      /* projects */
+      .repos {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 1.1rem;
+      }
+      .repos li {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+      .repo-name {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9rem;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .repo-name:hover {
+        color: var(--link);
+        text-decoration: underline;
+      }
+      .repo-meta {
+        font-size: 0.76rem;
+        color: var(--faint);
+        font-variant-numeric: tabular-nums;
+      }
+      .repo-desc {
+        margin: 0.1rem 0 0;
+        font-size: 0.87rem;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+
+      /* timeline */
+      .group + .group {
+        margin-top: 2rem;
+      }
+      .month {
+        font-size: 0.87rem;
+        font-weight: 600;
+        margin: 0 0 0.8rem;
+        color: var(--muted);
+      }
+      .items {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .item {
+        padding: 0.95rem 0;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      .item-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.45rem 0.6rem;
+        font-size: 0.78rem;
+      }
+      .kind {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.66rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        padding: 0.12rem 0.4rem;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        color: var(--muted);
+      }
+      .ident {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.78rem;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .ident:hover {
+        color: var(--link);
+      }
+      .hash {
+        color: var(--faint);
+      }
+      .state {
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: lowercase;
+      }
+      .state-merged {
+        color: var(--merged);
+      }
+      .state-open {
+        color: var(--open);
+      }
+      .state-closed {
+        color: var(--closed);
+      }
+      .when {
+        margin-left: auto;
+        color: var(--faint);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.74rem;
+      }
+      .title {
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.98rem;
+        font-weight: 500;
+        line-height: 1.4;
+        text-wrap: pretty;
+      }
+      .title:hover {
+        color: var(--link);
+        text-decoration: underline;
+      }
+      .diff {
+        margin: 0.15rem 0 0;
+        display: flex;
+        gap: 0.55rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.73rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .add {
+        color: var(--add);
+      }
+      .del {
+        color: var(--del);
+      }
+      .files {
+        color: var(--faint);
+      }
+
+      .foot {
+        border-top: 1px solid var(--line);
+        padding-top: 1.2rem;
+        color: var(--faint);
+        font-size: 0.8rem;
+      }
+      .foot p {
+        margin: 0;
+      }
+    </style>
+  </body>
+</html>
