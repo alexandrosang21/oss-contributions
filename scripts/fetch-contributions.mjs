@@ -112,27 +112,39 @@ async function pullRequests() {
   return out;
 }
 
-async function issueComments() {
+/**
+ * Issues this account opened or commented on. Two searches, because `commenter:`
+ * leaves out an issue whose author never replied in their own thread.
+ */
+async function issueThreads() {
+  const found = new Map();
+  for (const role of ['author', 'commenter']) {
+    const res = await gh(
+      '/search/issues',
+      { q: `is:issue ${role}:${USER} ${UPSTREAM}`, sort: 'updated', order: 'desc', per_page: 100 },
+      { search: true },
+    );
+    for (const it of res?.items ?? []) found.set(it.html_url, it);
+  }
+
   const out = [];
-  const res = await gh(
-    '/search/issues',
-    { q: `is:issue commenter:${USER} ${UPSTREAM}`, sort: 'updated', order: 'desc', per_page: 100 },
-    { search: true },
-  );
-  for (const it of res?.items ?? []) {
+  for (const it of found.values()) {
     const repo = repoOf(it);
     if (excluded(repo)) continue;
+    const opened = it.user?.login === USER;
     // Only surface threads actually contributed to, and record when.
     const comments = await gh(`/repos/${repo}/issues/${it.number}/comments`, { per_page: 100 });
     const mine = (Array.isArray(comments) ? comments : []).filter((c) => c.user?.login === USER);
-    if (!mine.length) continue;
+    if (!opened && !mine.length) continue;
+    // An issue they opened starts with the issue itself, not a later reply.
+    const first = opened ? it : mine[0];
     out.push({
       type: 'issue',
       repo,
       number: it.number,
       title: it.title,
-      url: mine[0].html_url,
-      createdAt: mine[0].created_at,
+      url: first.html_url,
+      createdAt: first.created_at,
       state: it.state,
       commentCount: mine.length,
     });
@@ -158,7 +170,7 @@ async function repoMeta(names) {
 console.error(`Collecting upstream activity for ${USER}...`);
 const prs = await pullRequests();
 console.error(`  ${prs.length} pull requests`);
-const issues = await issueComments();
+const issues = await issueThreads();
 console.error(`  ${issues.length} issue threads`);
 
 const items = [...prs, ...issues].sort(
