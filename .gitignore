@@ -2,6 +2,3 @@ node_modules/
 dist/
 .astro/
 .DS_Store
-
-# Regenerated on every build from the GitHub API
-src/data/contributions.json

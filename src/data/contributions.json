@@ -1,0 +1,277 @@
+{
+  "user": "alexandrosang21",
+  "generatedAt": "2026-12-19T18:08:55.029Z",
+  "totals": {
+    "prs": 7,
+    "merged": 2,
+    "open": 0,
+    "issues": 11,
+    "repos": 12,
+    "stars": 575759
+  },
+  "repos": {
+    "remix-run/react-router": {
+      "stars": 56674,
+      "description": "Declarative routing for React",
+      "language": "TypeScript"
+    },
+    "withastro/docs": {
+      "stars": 1716,
+      "description": "Astro documentation",
+      "language": "MDX"
+    },
+    "drizzle-team/drizzle-orm": {
+      "stars": 36598,
+      "description": "ORM",
+      "language": "TypeScript"
+    },
+    "FlowiseAI/Flowise": {
+      "stars": 55625,
+      "description": "Build AI Agents, Visually",
+      "language": "TypeScript"
+    },
+    "usebruno/bruno": {
+      "stars": 48920,
+      "description": "Opensource IDE For Exploring and Testing API's (lightweight alternative to Postman/Insomnia)",
+      "language": "JavaScript"
+    },
+    "meta/docusaurus": {
+      "stars": 66957,
+      "description": "Easy to maintain open source documentation websites.",
+      "language": "TypeScript"
+    },
+    "drizzle-team/drizzle-orm-docs": {
+      "stars": 244,
+      "description": "Drizzle ORM documentation website",
+      "language": "MDX"
+    },
+    "shadcn-ui/ui": {
+      "stars": 131040,
+      "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+      "language": "TypeScript"
+    },
+    "shuding/nextra": {
+      "stars": 13954,
+      "description": "Simple, powerful and flexible site generation framework with everything you love from Next.js.",
+      "language": "TypeScript"
+    },
+    "expo/expo": {
+      "stars": 54170,
+      "description": "An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.",
+      "language": "TypeScript"
+    },
+    "coollabsio/coolify": {
+      "stars": 68464,
+      "description": "An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers.",
+      "language": "PHP"
+    },
+    "Yeachan-Heo/oh-my-claudecode": {
+      "stars": 41397,
+      "description": "Teams-first Multi-agent orchestration for Claude Code",
+      "language": "TypeScript"
+    }
+  },
+  "items": [
+    {
+      "type": "pr",
+      "repo": "remix-run/react-router",
+      "number": 15388,
+      "title": "fix(create-react-router): report why the install failed",
+      "url": "https://github.com/remix-run/react-router/pull/15388",
+      "createdAt": "2026-08-10T08:04:30Z",
+      "state": "closed",
+      "mergedAt": null,
+      "additions": 112,
+      "deletions": 3,
+      "changedFiles": 3
+    },
+    {
+      "type": "issue",
+      "repo": "withastro/docs",
+      "number": 14339,
+      "title": "Conflicting types in the \"Unstorage compatibility\" example",
+      "url": "https://github.com/withastro/docs/issues/14339#issuecomment-5226815577",
+      "createdAt": "2026-08-08T15:40:05Z",
+      "state": "closed",
+      "commentCount": 1
+    },
+    {
+      "type": "issue",
+      "repo": "drizzle-team/drizzle-orm",
+      "number": 6109,
+      "title": "[BUG]: schema folder containing an index.ts barrel makes generate report every table and column as a duplicate",
+      "url": "https://github.com/drizzle-team/drizzle-orm/issues/6109",
+      "createdAt": "2026-08-07T12:46:59Z",
+      "state": "closed",
+      "commentCount": 0
+    },
+    {
+      "type": "issue",
+      "repo": "FlowiseAI/Flowise",
+      "number": 6656,
+      "title": "Deploy erro",
+      "url": "https://github.com/FlowiseAI/Flowise/issues/6656#issuecomment-5217220541",
+      "createdAt": "2026-08-07T12:46:35Z",
+      "state": "open",
+      "commentCount": 1
+    },
+    {
+      "type": "pr",
+      "repo": "usebruno/bruno",
+      "number": 8903,
+      "title": "fix (graphql): resolve inherited auth when loading schema from introspection",
+      "url": "https://github.com/usebruno/bruno/pull/8903",
+      "createdAt": "2026-08-07T12:20:58Z",
+      "state": "closed",
+      "mergedAt": null,
+      "additions": 133,
+      "deletions": 8,
+      "changedFiles": 2
+    },
+    {
+      "type": "pr",
+      "repo": "drizzle-team/drizzle-orm",
+      "number": 6089,
+      "title": "[Pg-kit] Derive array dimensions from a customType SQL type",
+      "url": "https://github.com/drizzle-team/drizzle-orm/pull/6089",
+      "createdAt": "2026-08-03T21:39:40Z",
+      "state": "closed",
+      "mergedAt": null,
+      "additions": 85,
+      "deletions": 1,
+      "changedFiles": 2
+    },
+    {
+      "type": "issue",
+      "repo": "drizzle-team/drizzle-orm",
+      "number": 6071,
+      "title": "[BUG]:drizzle-kit generate and push failling with \" Error  input.replace is not a function\"",
+      "url": "https://github.com/drizzle-team/drizzle-orm/issues/6071#issuecomment-5136860878",
+      "createdAt": "2026-07-30T22:20:51Z",
+      "state": "open",
+      "commentCount": 2
+    },
+    {
+      "type": "pr",
+      "repo": "meta/docusaurus",
+      "number": 12329,
+      "title": "fix(utils): resolve site-relative paths in the eager Git VCS",
+      "url": "https://github.com/meta/docusaurus/pull/12329",
+      "createdAt": "2026-07-30T11:27:55Z",
+      "state": "merged",
+      "mergedAt": "2026-08-20T16:18:06Z",
+      "additions": 18,
+      "deletions": 2,
+      "changedFiles": 2
+    },
+    {
+      "type": "issue",
+      "repo": "FlowiseAI/Flowise",
+      "number": 6655,
+      "title": "deploy erro",
+      "url": "https://github.com/FlowiseAI/Flowise/issues/6655#issuecomment-5122130379",
+      "createdAt": "2026-07-29T18:45:34Z",
+      "state": "open",
+      "commentCount": 1
+    },
+    {
+      "type": "pr",
+      "repo": "remix-run/react-router",
+      "number": 15355,
+      "title": "docs: fix single-file integration test command in AGENTS.md",
+      "url": "https://github.com/remix-run/react-router/pull/15355",
+      "createdAt": "2026-07-29T14:28:45Z",
+      "state": "merged",
+      "mergedAt": "2026-07-30T18:03:33Z",
+      "additions": 3,
+      "deletions": 2,
+      "changedFiles": 2
+    },
+    {
+      "type": "issue",
+      "repo": "remix-run/react-router",
+      "number": 15350,
+      "title": "Base public path not working together with prerender anymore in v8",
+      "url": "https://github.com/remix-run/react-router/issues/15350#issuecomment-5118349270",
+      "createdAt": "2026-07-29T13:23:44Z",
+      "state": "open",
+      "commentCount": 1
+    },
+    {
+      "type": "pr",
+      "repo": "drizzle-team/drizzle-orm-docs",
+      "number": 702,
+      "title": "Fix broken TOC anchor on the pg relations-v1-v2 page",
+      "url": "https://github.com/drizzle-team/drizzle-orm-docs/pull/702",
+      "createdAt": "2026-07-29T12:20:51Z",
+      "state": "closed",
+      "mergedAt": null,
+      "additions": 1,
+      "deletions": 1,
+      "changedFiles": 1
+    },
+    {
+      "type": "issue",
+      "repo": "shadcn-ui/ui",
+      "number": 11264,
+      "title": "[docs] DropdownMenuTrigger example uses incorrect `render` prop[bug]:",
+      "url": "https://github.com/shadcn-ui/ui/issues/11264#issuecomment-5117336220",
+      "createdAt": "2026-07-29T11:50:40Z",
+      "state": "open",
+      "commentCount": 2
+    },
+    {
+      "type": "pr",
+      "repo": "shadcn-ui/ui",
+      "number": 11327,
+      "title": "docs(data-table): use render prop for Base UI DropdownMenuTrigger",
+      "url": "https://github.com/shadcn-ui/ui/pull/11327",
+      "createdAt": "2026-07-29T11:50:17Z",
+      "state": "closed",
+      "mergedAt": null,
+      "additions": 9,
+      "deletions": 9,
+      "changedFiles": 1
+    },
+    {
+      "type": "issue",
+      "repo": "shuding/nextra",
+      "number": 5034,
+      "title": "nextra-theme-docs 4.6.1 Layout throws \"Invalid input: expected nonoptional, received undefined at children\"",
+      "url": "https://github.com/shuding/nextra/issues/5034#issuecomment-5116051837",
+      "createdAt": "2026-07-29T09:50:43Z",
+      "state": "closed",
+      "commentCount": 1
+    },
+    {
+      "type": "issue",
+      "repo": "expo/expo",
+      "number": 48148,
+      "title": "[expo-updates][Android] Google Play's automatic app-string translation rewrites expo_runtime_version, silently breaking all OTA updates for that locale",
+      "url": "https://github.com/expo/expo/issues/48148",
+      "createdAt": "2026-07-26T20:48:32Z",
+      "state": "closed",
+      "commentCount": 0
+    },
+    {
+      "type": "issue",
+      "repo": "coollabsio/coolify",
+      "number": 9514,
+      "title": "[Bug]: Backup succeeded locally but S3 upload failed due to Docker rate limit",
+      "url": "https://github.com/coollabsio/coolify/issues/9514#issuecomment-4454144450",
+      "createdAt": "2026-05-14T19:41:42Z",
+      "state": "closed",
+      "commentCount": 1
+    },
+    {
+      "type": "issue",
+      "repo": "Yeachan-Heo/oh-my-claudecode",
+      "number": 2398,
+      "title": "[OMC HUD] Plugin dist/ exists but HUD not found.",
+      "url": "https://github.com/Yeachan-Heo/oh-my-claudecode/issues/2398",
+      "createdAt": "2026-04-08T19:55:11Z",
+      "state": "closed",
+      "commentCount": 1
+    }
+  ]
+}

@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '12 7 * * 1-5'
   workflow_dispatch:
+    inputs:
+      snapshot:
+        description: Commit a data snapshot now, however recent the last commit is
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -59,3 +64,33 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # GitHub turns off scheduled workflows in a public repo after 60 days without
+  # activity, which froze the site from 28 Sept to 19 Dec 2026. When the repo has
+  # been quiet for 30 days, commit the current data so there is a recent record.
+  # A separate job, so that nothing installed from npm runs with write access.
+  snapshot:
+    if: github.event_name != 'push'
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Commit a data snapshot if the repo has been quiet
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: alexandrosang21
+          FORCE: ${{ inputs.snapshot }}
+        run: |
+          days=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          echo "Last commit was $days days ago"
+          if [ "$days" -lt 30 ] && [ "$FORCE" != "true" ]; then exit 0; fi
+          node scripts/fetch-contributions.mjs
+          git config user.name alexandrosang21
+          git config user.email 18273818+alexandrosang21@users.noreply.github.com
+          git add src/data/contributions.json
+          git commit -m "Automatic snapshot of contributions data"
+          git push

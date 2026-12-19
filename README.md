@@ -8,7 +8,7 @@ and published to GitHub Pages.
 ## How it works
 
 `scripts/fetch-contributions.mjs` queries the GitHub API for pull requests
-authored and issue threads commented on, then writes `src/data/contributions.json`.
+authored and issues opened or commented on, then writes `src/data/contributions.json`.
 Astro renders that at build time into a single static page.
 
 The fetch runs on every deploy, so pull request states on the site reflect the
@@ -41,6 +41,10 @@ minute, which the script exhausts immediately.
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which fetches fresh
 data, builds, and publishes to Pages. It also runs on a weekday schedule so the
 site keeps up with PRs being merged or closed upstream.
+
+GitHub turns off scheduled workflows after 60 days without repository activity.
+To avoid that, the workflow commits a snapshot of `src/data/contributions.json`
+once the repo has gone 30 days without a commit.
 
 Requires **Settings → Pages → Source: GitHub Actions** enabled once on the repo.
 
