@@ -39,7 +39,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: alexandrosang21
-          EXCLUDE_REPOS: ekyriakis/ps-security
         run: node scripts/fetch-contributions.mjs
 
       - name: Build

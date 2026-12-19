@@ -62,14 +62,17 @@ async function gh(path, params = {}, { search = false } = {}) {
 
 const repoOf = (item) => item.repository_url?.split('/').slice(-2).join('/') ?? '';
 
-/** `-user:USER` excludes their own repos: self-merged PRs are not contributions. */
-const UPSTREAM = `-user:${USER}`;
+/**
+ * `-user:USER` excludes their own repos: self-merged PRs are not contributions.
+ * `is:public` keeps private repos out even when the token could read them, as a
+ * local run with a personal token can.
+ */
+const UPSTREAM = `is:public -user:${USER}`;
 
-// Repos to keep off the public site. Private collaborations and client work show
-// up in the same API results as genuine open-source contributions, and this site
-// is a public record, so they are excluded deliberately rather than by accident.
+// Public repos to keep off the site, comma separated. Private ones never reach
+// this point (`is:public` above), so don't name them here: this file is public.
 const EXCLUDE = new Set(
-  (process.env.EXCLUDE_REPOS ?? 'ekyriakis/ps-security')
+  (process.env.EXCLUDE_REPOS ?? '')
     .split(',')
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean),

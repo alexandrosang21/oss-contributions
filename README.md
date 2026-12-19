@@ -18,10 +18,9 @@ last build rather than whenever someone remembered to edit a list.
 
 - **Own repositories.** Searches use `-user:<username>`, since a self-merged PR
   in your own project is not an upstream contribution.
-- **Private and client work.** Repos named in `EXCLUDE_REPOS` (comma separated)
-  never appear. This matters because the API returns collaboration on private or
-  low-profile repos in the same result set as genuine open-source work, and this
-  site is public.
+- **Private work.** Searches use `is:public`, so private repositories never
+  appear, even in a local run with a token that can read them. `EXCLUDE_REPOS`
+  (comma separated) can hide a public repo too.
 
 Everything published is already public on GitHub. No private notes, no internal
 scoring, no assessments of other people's issues.
